@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Secret Santa QR Print Studio</title><link rel="stylesheet" href="style.css">
+<style>
+body{background:#eef1ec;color:#24352c}.print-head{max-width:1100px;margin:24px auto;padding:0 20px}.print-head h1{margin-bottom:8px}.print-head p{line-height:1.5}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.toolbar button{width:auto;min-width:160px;margin:0;padding:12px 18px}.toolbar .secondary{background:#1d6244;box-shadow:0 5px 0 #123d2c}.sheet{max-width:1100px;margin:0 auto 40px;padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.sticker{background:#fffdf7;border:2px dashed #bca66e;border-radius:14px;padding:16px;text-align:center;break-inside:avoid;min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}.sticker .person{color:#a52b2b;font-size:11px;letter-spacing:1.5px;font-weight:800}.sticker h2{font:700 19px 'Playfair Display';color:#123d2c;margin:7px 0}.sticker .kind{font-size:10px;letter-spacing:1px;color:#8a7443;font-weight:700}.qr{min-height:164px;display:flex;align-items:center;justify-content:center}.qr img{width:150px;height:150px}.sticker small{font-size:10px;color:#777}.note{background:#fff8e9;padding:14px 18px;border-left:4px solid #d8ad55;border-radius:8px;max-width:1100px;margin:0 auto 18px}
+@media(max-width:700px){.sheet{grid-template-columns:repeat(2,1fr);padding:10px;gap:8px}.sticker{padding:10px;min-height:240px}.qr img{width:125px;height:125px}}
+@media print{body{background:white}.print-head,.note,.toolbar{display:none!important}.sheet{max-width:none;margin:0;padding:8mm;grid-template-columns:repeat(3,1fr);gap:7mm}.sticker{min-height:68mm;border:1.5px dashed #555;border-radius:4mm;padding:4mm;page-break-inside:avoid}.qr img{width:38mm;height:38mm}.sticker h2{font-size:14pt}.sticker .person{font-size:8pt} @page{size:A4;margin:7mm}}
+</style></head><body>
+<div class="print-head"><p class="eyebrow">SECRET SANTA • PRINT STUDIO</p><h1>Physical QR Sticker Sheets</h1><p>Generate stickers for all three participants. Print this page and paste each QR at the exact location written on the sticker. Mobile camera apps can scan these QR codes.</p>
+<div class="toolbar"><button onclick="window.print()">🖨️ Print QR stickers</button><button class="secondary" onclick="location.reload()">↻ Regenerate</button></div></div>
+<div class="note"><b>Important:</b> Upload the whole folder to GitHub Pages first, open this <b>print.html</b> page using your live website URL, then print. QR codes generated from a local file may not work after hosting. Keep each participant's sticker separate and place it only at that participant's route location.</div>
+<div id="sheet" class="sheet"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="config.js"></script>
+<script>
+const sheet=document.getElementById('sheet');
+const base=new URL('index.html',location.href);
+function addSticker(person,hunt,title,stage,kind){
+ const u=new URL(base);u.searchParams.set('person',person);u.searchParams.set('stage',String(stage));
+ const card=document.createElement('article');card.className='sticker';
+ const who=document.createElement('div');who.className='person';who.textContent=hunt.name.toUpperCase()+' • '+kind;
+ const type=document.createElement('div');type.className='kind';type.textContent=kind==='START QR'?'SCAN TO BEGIN':'SCAN AT THIS LOCATION';
+ const h=document.createElement('h2');h.textContent=title;
+ const qr=document.createElement('div');qr.className='qr';
+ const small=document.createElement('small');small.textContent='Secret Santa Treasure Hunt';
+ card.append(who,type,h,qr,small);sheet.appendChild(card);
+ new QRCode(qr,{text:u.toString(),width:180,height:180,correctLevel:QRCode.CorrectLevel.H});
+}
+Object.entries(HUNTS).forEach(([person,hunt])=>{
+ addSticker(person,hunt,'START YOUR HUNT',0,'START QR');
+ hunt.stops.forEach((stop,i)=>addSticker(person,hunt,stop.destination,i===hunt.stops.length-1?'done':i+1,'LOCATION QR'));
+});
+</script></body></html>
