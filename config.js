@@ -1,4 +1,4 @@
-// Three physical locations. The gift is placed at the third location.
+// Three physical locations. The gift is placed in the Manager's Car.
 window.SANTA_CONFIG = {
   locations: ["R08-00-19", "R10-00-01", "Manager's Car"],
   questions: [
@@ -10,11 +10,16 @@ window.SANTA_CONFIG = {
       hint: "Think of a task that feels effortless."
     },
     {
-      idiom: "Hit the road",
-      question: "If someone says “it's time to hit the road”, what should you do?",
-      options: ["Start a journey / get going", "Repair a road", "Take a nap", "Stay at your desk"],
+      idiom: "Get behind the wheel",
+      question: "What does “get behind the wheel” mean?",
+      options: [
+        "Take control of a vehicle and drive",
+        "Sit behind someone in a queue",
+        "Repair a car tyre",
+        "Park far away from the office"
+      ],
       correct: 0,
-      hint: "Your next clue is waiting where a journey begins — think wheels and a parked vehicle!"
+      hint: "Think about what someone does when they are ready to drive a car."
     }
   ],
   wish: [
