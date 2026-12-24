@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Secret Santa QR Print Studio</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:20px;background:#f2f5f0;color:#23372b}.wrap{max-width:950px;margin:auto;background:white;padding:22px;border-radius:16px}.setup{background:#f7faf6;padding:17px;border-radius:12px}.grid{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin:10px 0;align-items:center}input{padding:11px;border:1px solid #bdc9bd;border-radius:8px;width:100%}button{padding:12px 17px;border:0;border-radius:9px;background:#174b36;color:white;font-weight:bold;cursor:pointer;margin:5px 5px 5px 0}.sheet{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}.ticket{border:2px dashed #245b3c;border-radius:13px;padding:20px;text-align:center;break-inside:avoid;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center}.ticket h2{color:#174b36}.ticket p{line-height:1.5}.qr{padding:9px;background:white}.hint{font-size:13px;color:#5c6d61}#status{font-weight:bold;color:#23603d}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.sheet{grid-template-columns:1fr}}@media print{body{margin:0;background:white}.wrap{padding:0}.setup{display:none!important}.sheet{margin:0;gap:8mm}.ticket{min-height:125mm;border:2px dashed #333}.ticket h2{font-size:20pt}.qr img{width:190px!important;height:190px!important}}
+</style></head><body><main class="wrap"><section class="setup"><h1>🎅 Secret Santa QR Print Studio</h1>
+<p>Generate four QR codes after uploading the website. These are the START QR and one QR for each of the three locations.</p>
+<button id="generate">Generate printable QR codes</button><button onclick="window.print()">Print / Save as PDF</button>
+<p class="hint">QR codes point to this hosted website's index.html page. Print only after opening this page on GitHub Pages or InfinityFree.</p><div id="status"></div></section><section id="sheet" class="sheet"></section></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="config.js"></script>
+<script>
+document.getElementById("generate").addEventListener("click",()=>{
+ const status=document.getElementById("status"),sheet=document.getElementById("sheet");
+ if(!window.QRCode){status.textContent="QR library failed to load. Check internet and refresh.";return;}
+ const loc=window.SANTA_CONFIG.locations;
+ const cards=[{stage:0,title:"START HERE",desc:"Scan to begin your Christmas mystery."},
+ ...loc.map((name,i)=>({stage:i+1,title:"SECRET SANTA STOP "+(i+1),desc:"Place this QR at: "+name}))];
+ sheet.innerHTML="";
+ cards.forEach(card=>{
+  const ticket=document.createElement("article");ticket.className="ticket";
+  const deco=document.createElement("div");deco.textContent="🎄 🎁 🎅";deco.style.fontSize="30px";
+  const title=document.createElement("h2");title.textContent=card.title;
+  const desc=document.createElement("p");desc.textContent=card.desc;
+  const qr=document.createElement("div");qr.className="qr";
+  const call=document.createElement("p");call.innerHTML="<b>Scan me to unlock the magic!</b>";
+  ticket.append(deco,title,desc,qr,call);sheet.append(ticket);
+  new QRCode(qr,{text:location.origin+location.pathname.replace(/print\\.html?$/,"index.html")+"?stage="+card.stage,width:210,height:210});
+ });
+ status.textContent="4 QR codes generated: START + STOP 1 + STOP 2 + STOP 3.";
+});
+</script></body></html>
