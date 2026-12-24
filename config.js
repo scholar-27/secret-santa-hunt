@@ -1,8 +1,6 @@
-// Edit these three location names before uploading/printing.
-// The THIRD location is the gift location. Keep the final one as Manager's Car
-// or replace it with a discreet label if you prefer.
+// Three physical locations. The gift is placed at the third location.
 window.SANTA_CONFIG = {
-  locations: ["Pantry", "Printer Area", "Manager's Car"],
+  locations: ["R08-00-19", "R10-00-01", "Manager's Car"],
   questions: [
     {
       idiom: "A piece of cake",
