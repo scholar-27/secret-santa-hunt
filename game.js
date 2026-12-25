@@ -7,7 +7,9 @@
  const norm=s=>(s||'').toLocaleLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[’‘]/g,"'").replace(/[^a-z0-9]+/g,' ').trim().replace(/\s+/g,' ');
  if(!hunt){app.innerHTML='<div class="emoji">🎄</div><h1>Secret mission not found</h1><p>Please scan the QR sticker assigned to your name.</p>';return;}
  if(stage==='done'){
-   app.innerHTML=`<div class="emoji">🎁</div><p class="eyebrow">${hunt.name.toUpperCase()}’S MISSION</p><h1>Mission Complete!</h1><p class="lead">You found the final destination. Your Secret Santa treasure is waiting!</p><div class="success">✨ Merry Christmas! Enjoy your gift. ✨</div>`;
+   const finalText=hunt.finalMessage || 'You found the final destination. Your Secret Santa treasure is waiting!';
+   const finalLines=finalText.split('\n').map(line=>`<p>${escapeHtml(line)}</p>`).join('');
+   app.innerHTML=`<div class="emoji">🎁</div><p class="eyebrow">${hunt.name.toUpperCase()}’S MISSION</p><h1>Mission Complete!</h1><div class="success final-wish">${finalLines}</div>`;
    return;
  }
  const i=Number(stage);
